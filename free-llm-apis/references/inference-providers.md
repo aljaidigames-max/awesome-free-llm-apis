@@ -327,7 +327,7 @@ print(response.choices[0].message.content)
 
 ```bash
 curl -s https://api.kilo.ai/api/gateway/chat/completions \
-  -H "Authorization: Bearer anonymous" \
+  -H "Authorization: Bearer ${KILO_API_KEY:-anonymous}" \
   -H "Content-Type: application/json" \
   -d '{"model": "nvidia/nemotron-3-ultra-550b-a55b:free", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
@@ -378,6 +378,7 @@ print(response.choices[0].message.content)
 
 ```bash
 curl -s https://api.llm7.io/v1/chat/completions \
+  ${LLM7_API_KEY:+-H "Authorization: Bearer $LLM7_API_KEY"} \
   -H "Content-Type: application/json" \
   -d '{"model": "gpt-oss:20b", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```
@@ -599,6 +600,7 @@ With a key, the OpenAI SDK works as for any other provider.
 
 ```bash
 curl -s https://oai.endpoints.kepler.ai.cloud.ovh.net/v1/chat/completions \
+  ${OVH_API_KEY:+-H "Authorization: Bearer $OVH_API_KEY"} \
   -H "Content-Type: application/json" \
   -d '{"model": "Qwen3.5-397B-A17B", "messages": [{"role": "user", "content": "Say hello"}]}'
 ```

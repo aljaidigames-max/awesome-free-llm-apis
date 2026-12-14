@@ -1,6 +1,7 @@
 .claude/*
 !.claude/settings.json
 !.claude/hooks/
+!.claude/skills/
 .env
 .env.*
 !.env.verify.example
